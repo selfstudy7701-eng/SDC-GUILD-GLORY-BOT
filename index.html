@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <title>SDC GUILD GLORY BOT</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="ambient a1"></div><div class="ambient a2"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brandmark">SDC</div>
+      <div class="brandcopy"><strong>SDC GUILD GLORY BOT</strong><span>CONTROL CENTER</span></div>
+      <div class="online"><i></i> WEB PANEL</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">◆ COMMAND DASHBOARD</div>
+      <h1>GUILD <em>GLORY</em><br>CONTROL PANEL</h1>
+      <p>One place to view service status, manage your panel and monitor activity.</p>
+      <div class="hero-actions">
+        <button class="btn primary" id="refreshBtn">↻ Refresh status</button>
+        <span class="safe-note">Dashboard preview · no game automation connected</span>
+      </div>
+    </section>
+
+    <section class="stats">
+      <article class="stat"><span class="stat-label">PANEL STATUS</span><strong class="green" id="panelStatus">CHECKING</strong><small>Website service</small></article>
+      <article class="stat"><span class="stat-label">BOT WORKER</span><strong class="muted">NOT CONNECTED</strong><small>Backend integration pending</small></article>
+      <article class="stat"><span class="stat-label">ACCOUNTS</span><strong>—</strong><small>No accounts loaded</small></article>
+    </section>
+
+    <section class="grid">
+      <article class="card main-card">
+        <div class="card-head"><div><span class="eyebrow">01 / CONTROL</span><h2>Quick actions</h2></div><span class="pill">PANEL ONLY</span></div>
+        <div class="action-list">
+          <div class="action-row"><div class="action-icon">◈</div><div class="action-text"><b>Start worker</b><small>Worker is not connected in this preview.</small></div><button class="btn disabled" disabled>Unavailable</button></div>
+          <div class="action-row"><div class="action-icon">▣</div><div class="action-text"><b>Stop worker</b><small>No background process is running.</small></div><button class="btn disabled" disabled>Unavailable</button></div>
+          <div class="action-row"><div class="action-icon">♙</div><div class="action-text"><b>Account manager</b><small>Secure account integration is not configured.</small></div><button class="btn outline" id="accountInfo">View info</button></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div><span class="eyebrow">02 / ACTIVITY</span><h2>Live logs</h2></div><span class="live-dot">● LIVE</span></div>
+        <div class="logs" id="logs">
+          <p><time>10:00:00</time><span class="log-ok">[INFO]</span> Dashboard initialized</p>
+          <p><time>10:00:01</time><span class="log-ok">[OK]</span> Web interface loaded</p>
+          <p><time>10:00:02</time><span class="log-warn">[WAIT]</span> Worker integration pending</p>
+        </div>
+        <div class="log-foot">Showing local demo events</div>
+      </article>
+    </section>
+
+    <section class="card setup">
+      <div><span class="eyebrow">03 / DEPLOYMENT</span><h2>Next integration steps</h2><p>Connect only code you own and are authorized to run. The uploaded archive contains obfuscated Python and Android-specific compiled modules, so its worker cannot safely be assumed compatible with a cloud website.</p></div>
+      <div class="steps"><span>01</span> Review source and dependencies <span>02</span> Verify server compatibility <span>03</span> Add approved backend features</div>
+    </section>
+
+    <footer><span>© 2026 SDC GUILD GLORY</span><span>BUILT FOR MOBILE · BLACK / RED EDITION</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
