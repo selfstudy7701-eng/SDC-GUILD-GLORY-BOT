@@ -1,24 +1,32 @@
-from flask import Flask, render_template, jsonify
+from flask import Flask, send_from_directory, jsonify, abort
 from datetime import datetime, timezone
+import os
 
-app = Flask(__name__, static_folder="static", template_folder="templates")
+app = Flask(__name__)
 
-@app.get("/")
+@app.route("/")
 def home():
-    return render_template("index.html")
+    return send_from_directory(".", "index.html")
 
-@app.get("/api/status")
+@app.route("/static/<path:filename>")
+def assets(filename):
+    if filename not in ["style.css", "app.js"]:
+        abort(404)
+    return send_from_directory(".", filename)
+
+@app.route("/api/status")
 def status():
     return jsonify({
         "service": "SDC GUILD GLORY BOT",
         "status": "dashboard_ready",
-        "mode": "safe_dashboard",
         "time": datetime.now(timezone.utc).isoformat()
     })
 
-@app.get("/health")
+@app.route("/health")
 def health():
     return "OK", 200
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=int(__import__("os").environ.get("PORT", 5000)))
+    app.run(host="0.0.0.0",
+            port=int(os.environ.get("PORT", 5000)))
+    
